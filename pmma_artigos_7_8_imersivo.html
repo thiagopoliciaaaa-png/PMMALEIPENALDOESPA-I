@@ -1,0 +1,1312 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#07120d" />
+  <meta name="description" content="Material imersivo de Direito Penal Militar para o concurso da PMMA — artigos 7º e 8º do Código Penal Militar." />
+  <meta property="og:title" content="PMMA • Direito Penal Militar — Arts. 7º e 8º" />
+  <meta property="og:description" content="Territorialidade, extraterritorialidade, território por extensão e pena cumprida no estrangeiro." />
+  <title>PMMA • Direito Penal Militar — Arts. 7º e 8º</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #06100c;
+      --bg-2: #0a1711;
+      --surface: rgba(18, 38, 28, .78);
+      --surface-solid: #10261c;
+      --surface-2: #173326;
+      --text: #f5f3ea;
+      --muted: #b9c7be;
+      --line: rgba(238, 231, 201, .15);
+      --gold: #e8bd58;
+      --gold-2: #ffdf88;
+      --green: #57d38c;
+      --green-2: #b4f2cb;
+      --red: #ff827e;
+      --blue: #7bc6ff;
+      --shadow: 0 24px 70px rgba(0,0,0,.36);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --max: 1180px;
+      --header-h: 72px;
+      --sidebar-w: 290px;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f2f0e7;
+      --bg-2: #e8ecdf;
+      --surface: rgba(255,255,255,.82);
+      --surface-solid: #ffffff;
+      --surface-2: #eef5ec;
+      --text: #15221b;
+      --muted: #58665d;
+      --line: rgba(28, 55, 39, .15);
+      --gold: #9b6c00;
+      --gold-2: #7b5500;
+      --green: #167a43;
+      --green-2: #245c3a;
+      --red: #a73232;
+      --blue: #1a5f91;
+      --shadow: 0 22px 65px rgba(31, 51, 39, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 18px); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 14% 8%, rgba(87,211,140,.13), transparent 31rem),
+        radial-gradient(circle at 88% 10%, rgba(232,189,88,.11), transparent 27rem),
+        linear-gradient(160deg, var(--bg), var(--bg-2));
+      line-height: 1.62;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .18;
+      background-image:
+        linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, #000 0%, transparent 80%);
+      z-index: -1;
+    }
+
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    ::selection { background: rgba(232,189,88,.34); color: var(--text); }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    .skip-link {
+      position: fixed;
+      left: 12px;
+      top: -60px;
+      z-index: 9999;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: #142017;
+      font-weight: 900;
+      transition: top .2s ease;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 50;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      backdrop-filter: blur(18px) saturate(140%);
+    }
+    .topbar-inner {
+      width: min(100% - 28px, 1500px);
+      margin: auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: #0d1a12;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      box-shadow: 0 8px 24px rgba(232,189,88,.22);
+      flex: 0 0 auto;
+    }
+    .brand-mark svg { width: 25px; height: 25px; }
+    .brand-copy { min-width: 0; }
+    .brand-copy strong { display:block; font-size: .92rem; letter-spacing:.05em; text-transform:uppercase; }
+    .brand-copy small { display:block; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+    .top-progress {
+      margin-left: auto;
+      min-width: 180px;
+      max-width: 290px;
+      width: 22vw;
+      display: grid;
+      gap: 5px;
+    }
+    .top-progress-row { display:flex; justify-content:space-between; color:var(--muted); font-size:.74rem; }
+    .progress-track { height: 6px; border-radius:999px; background:var(--line); overflow:hidden; }
+    .progress-bar { height:100%; width:0; background:linear-gradient(90deg,var(--green),var(--gold)); border-radius:999px; transition:width .18s ease; }
+
+    .toolbar { display:flex; gap:8px; }
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      display:grid;
+      place-items:center;
+      border-radius:13px;
+      border:1px solid var(--line);
+      background:var(--surface);
+      cursor:pointer;
+      transition:transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .icon-btn:hover { transform:translateY(-2px); border-color:rgba(232,189,88,.5); background:var(--surface-2); }
+    .icon-btn svg { width:20px; height:20px; }
+
+    .shell {
+      width: min(100% - 28px, 1500px);
+      margin: 0 auto;
+      padding-top: calc(var(--header-h) + 22px);
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: calc(var(--header-h) + 18px);
+      height: calc(100vh - var(--header-h) - 36px);
+      overflow:auto;
+      padding: 18px;
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      background:var(--surface);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+    .sidebar::-webkit-scrollbar { width:8px; }
+    .sidebar::-webkit-scrollbar-thumb { background:var(--line); border-radius:999px; }
+    .sidebar-kicker { color:var(--gold); font-size:.72rem; font-weight:900; letter-spacing:.16em; text-transform:uppercase; }
+    .sidebar h2 { margin:6px 0 14px; font-size:1.12rem; }
+    .search-wrap { position:relative; margin-bottom:14px; }
+    .search-wrap svg { position:absolute; left:12px; top:50%; transform:translateY(-50%); width:17px; height:17px; color:var(--muted); }
+    .search-input {
+      width:100%;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:var(--surface-solid);
+      color:var(--text);
+      padding:10px 12px 10px 37px;
+      outline:none;
+    }
+    .search-input:focus { border-color:var(--gold); box-shadow:0 0 0 4px rgba(232,189,88,.1); }
+    .nav-list { list-style:none; padding:0; margin:0; display:grid; gap:5px; }
+    .nav-link {
+      display:flex;
+      align-items:center;
+      gap:9px;
+      padding:9px 10px;
+      border-radius:11px;
+      text-decoration:none;
+      color:var(--muted);
+      font-size:.88rem;
+      border:1px solid transparent;
+      transition:.18s ease;
+    }
+    .nav-link::before {
+      content:"";
+      width:7px; height:7px; border-radius:50%; background:var(--line); flex:0 0 auto;
+    }
+    .nav-link:hover { color:var(--text); background:var(--surface-2); }
+    .nav-link.active { color:var(--text); background:linear-gradient(90deg,rgba(87,211,140,.14),rgba(232,189,88,.08)); border-color:rgba(87,211,140,.25); }
+    .nav-link.active::before { background:var(--gold); box-shadow:0 0 0 4px rgba(232,189,88,.12); }
+    .sidebar-footer { margin-top:16px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:.78rem; }
+    .kbd { display:inline-grid; place-items:center; min-width:22px; height:22px; padding:0 6px; border:1px solid var(--line); border-bottom-width:2px; border-radius:6px; background:var(--surface-solid); font-size:.7rem; font-weight:800; }
+
+    main { min-width:0; padding-bottom:100px; }
+    .section {
+      scroll-margin-top: calc(var(--header-h) + 16px);
+      margin-bottom: 28px;
+    }
+    .panel {
+      border:1px solid var(--line);
+      border-radius:var(--radius-xl);
+      background:var(--surface);
+      backdrop-filter:blur(16px);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .panel-body { padding: clamp(22px, 4vw, 44px); }
+
+    .hero {
+      position:relative;
+      min-height: 620px;
+      display:grid;
+      align-items:center;
+      overflow:hidden;
+      isolation:isolate;
+    }
+    .hero::before {
+      content:"";
+      position:absolute;
+      inset:-25%;
+      z-index:-2;
+      background:
+        radial-gradient(circle at 74% 30%, rgba(232,189,88,.22), transparent 18rem),
+        radial-gradient(circle at 34% 44%, rgba(87,211,140,.19), transparent 22rem),
+        conic-gradient(from 210deg at 68% 56%, transparent, rgba(87,211,140,.10), transparent 38%);
+      animation: drift 18s linear infinite alternate;
+    }
+    .hero::after {
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-1;
+      background:linear-gradient(90deg, color-mix(in srgb,var(--surface-solid) 94%,transparent) 0 53%, transparent 78%);
+    }
+    .hero-grid { display:grid; grid-template-columns: 1.1fr .9fr; gap:28px; align-items:center; }
+    .eyebrow { display:inline-flex; gap:8px; align-items:center; color:var(--gold-2); text-transform:uppercase; letter-spacing:.15em; font-size:.72rem; font-weight:900; }
+    .eyebrow::before { content:""; width:28px; height:2px; background:var(--gold); }
+    .hero h1 {
+      margin:14px 0 14px;
+      max-width: 830px;
+      font-size:clamp(2.55rem,6vw,5.8rem);
+      line-height:.95;
+      letter-spacing:-.055em;
+    }
+    .hero h1 span { color:var(--gold); }
+    .hero-lead { max-width:760px; font-size:clamp(1rem,1.4vw,1.22rem); color:var(--muted); }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:11px; margin-top:26px; }
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      min-height:46px;
+      padding:0 18px;
+      border-radius:13px;
+      border:1px solid var(--line);
+      text-decoration:none;
+      cursor:pointer;
+      font-weight:850;
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-primary { background:linear-gradient(135deg,var(--gold-2),var(--gold)); color:#172015; border-color:transparent; box-shadow:0 13px 32px rgba(232,189,88,.2); }
+    .btn-secondary { background:var(--surface-solid); }
+    .btn svg { width:18px; height:18px; }
+    .hero-meta { display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
+    .pill { display:inline-flex; align-items:center; gap:7px; padding:7px 11px; border-radius:999px; border:1px solid var(--line); background:rgba(0,0,0,.08); font-size:.78rem; color:var(--muted); }
+    .pill b { color:var(--text); }
+
+    .hero-visual {
+      min-height:480px;
+      position:relative;
+      display:grid;
+      place-items:center;
+    }
+    .orbit {
+      position:relative;
+      width:min(420px, 92%);
+      aspect-ratio:1;
+      display:grid;
+      place-items:center;
+    }
+    .orbit::before, .orbit::after {
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      border:1px solid rgba(232,189,88,.22);
+      inset:4%;
+      animation:spin 20s linear infinite;
+    }
+    .orbit::after { inset:17%; border-style:dashed; animation-direction:reverse; animation-duration:14s; }
+    .core {
+      width:48%;
+      aspect-ratio:1;
+      border-radius:38% 62% 60% 40% / 45% 40% 60% 55%;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(145deg,rgba(87,211,140,.18),rgba(232,189,88,.18));
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow:inset 0 0 54px rgba(255,255,255,.05), 0 26px 60px rgba(0,0,0,.26);
+      animation:morph 8s ease-in-out infinite alternate;
+    }
+    .core svg { width:58%; height:58%; color:var(--gold-2); }
+    .node {
+      position:absolute;
+      min-width:122px;
+      padding:11px 13px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:color-mix(in srgb,var(--surface-solid) 90%,transparent);
+      box-shadow:0 14px 35px rgba(0,0,0,.22);
+      backdrop-filter:blur(14px);
+      font-size:.78rem;
+    }
+    .node strong { display:block; font-size:.88rem; color:var(--gold-2); }
+    .node.n1 { top:7%; left:3%; }
+    .node.n2 { right:0; top:23%; }
+    .node.n3 { bottom:8%; left:4%; }
+    .node.n4 { right:2%; bottom:17%; }
+
+    .section-heading { display:grid; gap:7px; margin-bottom:22px; }
+    .section-heading .index { color:var(--gold); font-weight:950; letter-spacing:.14em; text-transform:uppercase; font-size:.72rem; }
+    .section-heading h2 { margin:0; font-size:clamp(1.8rem,3.3vw,3rem); line-height:1.05; letter-spacing:-.035em; }
+    .section-heading p { margin:0; max-width:780px; color:var(--muted); }
+
+    .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .grid-4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+    .card {
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      background:var(--surface-solid);
+      padding:20px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before {
+      content:"";
+      position:absolute;
+      inset:0 auto 0 0;
+      width:3px;
+      background:linear-gradient(var(--gold),var(--green));
+      opacity:.72;
+    }
+    .card-icon { width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);margin-bottom:14px;color:var(--gold-2); }
+    .card-icon svg { width:23px;height:23px; }
+    .card h3 { margin:0 0 8px; font-size:1.08rem; }
+    .card p { margin:0; color:var(--muted); }
+    .card .micro { margin-top:12px; font-size:.78rem; color:var(--green-2); font-weight:800; }
+
+    .law-box {
+      position:relative;
+      padding:26px 26px 26px 30px;
+      border-radius:var(--radius-lg);
+      border:1px solid rgba(232,189,88,.28);
+      background:
+        linear-gradient(135deg,rgba(232,189,88,.10),transparent 50%),
+        var(--surface-solid);
+      font-family:var(--serif);
+      font-size:clamp(1rem,1.6vw,1.16rem);
+      line-height:1.78;
+    }
+    .law-box::before { content:"LEI SECA"; position:absolute; top:0; right:18px; transform:translateY(-50%); padding:5px 10px; border-radius:999px; background:var(--gold); color:#132016; font-family:var(--font); font-size:.67rem; font-weight:950; letter-spacing:.12em; }
+    .law-box mark { background:rgba(232,189,88,.21); color:inherit; padding:0 .18em; border-radius:.2em; }
+    .law-box .law-paragraph { display:block; margin-top:14px; }
+
+    .callout {
+      display:grid;
+      grid-template-columns:auto 1fr;
+      gap:13px;
+      align-items:start;
+      padding:17px 18px;
+      border-radius:15px;
+      border:1px solid var(--line);
+      background:var(--surface-2);
+    }
+    .callout + .callout { margin-top:10px; }
+    .callout-icon { width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(232,189,88,.12);color:var(--gold-2); }
+    .callout-icon svg { width:18px;height:18px; }
+    .callout h3 { margin:0 0 4px;font-size:.96rem; }
+    .callout p { margin:0;color:var(--muted);font-size:.9rem; }
+    .callout.alert { border-color:rgba(255,130,126,.28); }
+    .callout.alert .callout-icon { color:var(--red);background:rgba(255,130,126,.12); }
+    .callout.success { border-color:rgba(87,211,140,.28); }
+    .callout.success .callout-icon { color:var(--green);background:rgba(87,211,140,.12); }
+
+    .compare {
+      display:grid;
+      grid-template-columns:1fr auto 1fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    .compare-card { padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--surface-solid); }
+    .compare-card h3 { margin:0 0 7px; }
+    .compare-card p { color:var(--muted);margin:0; }
+    .compare-card .tag { display:inline-flex;margin-bottom:12px;padding:5px 8px;border-radius:999px;background:rgba(87,211,140,.1);color:var(--green-2);font-size:.7rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em; }
+    .compare-card.gold .tag { background:rgba(232,189,88,.12);color:var(--gold-2); }
+    .compare-vs { align-self:center; width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);font-weight:950;color:var(--gold); }
+
+    .formula {
+      margin-top:16px;
+      padding:18px;
+      border-radius:15px;
+      border:1px dashed rgba(232,189,88,.42);
+      background:linear-gradient(90deg,rgba(232,189,88,.08),rgba(87,211,140,.07));
+      text-align:center;
+      font-weight:950;
+      letter-spacing:.02em;
+    }
+
+    .flow { display:grid; gap:12px; }
+    .flow-step {
+      display:grid;
+      grid-template-columns:auto 1fr auto;
+      gap:14px;
+      align-items:center;
+      padding:16px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:var(--surface-solid);
+    }
+    .flow-number { width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--green),var(--gold));color:#102016;font-weight:950; }
+    .flow-step h3 { margin:0;font-size:.98rem; }
+    .flow-step p { margin:3px 0 0;color:var(--muted);font-size:.88rem; }
+    .flow-arrow { color:var(--gold);font-size:1.1rem; }
+
+    .simulator {
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:18px;
+    }
+    .sim-controls { display:grid;gap:10px; }
+    .choice {
+      display:grid;
+      grid-template-columns:auto 1fr;
+      gap:11px;
+      align-items:start;
+      padding:13px;
+      border:1px solid var(--line);
+      border-radius:13px;
+      background:var(--surface-solid);
+      cursor:pointer;
+      transition:.18s ease;
+    }
+    .choice:hover { border-color:rgba(232,189,88,.38); transform:translateY(-1px); }
+    .choice input { accent-color:var(--gold); margin-top:4px; }
+    .choice b { display:block; }
+    .choice span { display:block;color:var(--muted);font-size:.82rem; }
+    .result-box {
+      min-height:100%;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:linear-gradient(150deg,rgba(87,211,140,.1),rgba(232,189,88,.07)),var(--surface-solid);
+      padding:22px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    .result-box .result-label { color:var(--gold);font-size:.7rem;font-weight:950;text-transform:uppercase;letter-spacing:.14em; }
+    .result-box h3 { margin:7px 0 8px;font-size:1.45rem;line-height:1.1; }
+    .result-box p { margin:0;color:var(--muted); }
+
+    .case-study {
+      position:relative;
+      overflow:hidden;
+      border-radius:24px;
+      border:1px solid var(--line);
+      background:
+        radial-gradient(circle at 80% 24%,rgba(123,198,255,.12),transparent 20rem),
+        linear-gradient(145deg,rgba(87,211,140,.1),transparent 58%),
+        var(--surface-solid);
+    }
+    .case-header { padding:26px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;align-items:flex-start; }
+    .case-header h3 { margin:4px 0 7px;font-size:1.55rem;line-height:1.08; }
+    .case-header p { margin:0;color:var(--muted);max-width:720px; }
+    .case-badge { flex:0 0 auto;padding:7px 10px;border-radius:999px;background:rgba(123,198,255,.12);color:var(--blue);font-weight:900;font-size:.75rem; }
+    .case-grid { display:grid;grid-template-columns:.9fr 1.1fr; }
+    .case-visual { padding:26px;min-height:330px;display:grid;place-items:center;border-right:1px solid var(--line); }
+    .plane-scene { width:min(360px,100%);aspect-ratio:1.25;position:relative; }
+    .plane-scene svg { width:100%;height:100%;filter:drop-shadow(0 25px 28px rgba(0,0,0,.25)); }
+    .plane-dot { position:absolute;width:14px;height:14px;border-radius:50%;background:var(--red);right:19%;top:35%;box-shadow:0 0 0 8px rgba(255,130,126,.12);animation:pulse 1.8s ease-out infinite; }
+    .case-steps { padding:26px;display:grid;gap:12px; }
+    .case-step { display:grid;grid-template-columns:38px 1fr;gap:12px; }
+    .case-step .n { width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);font-weight:950;color:var(--gold); }
+    .case-step h4 { margin:0 0 3px; }
+    .case-step p { margin:0;color:var(--muted);font-size:.88rem; }
+
+    details {
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:var(--surface-solid);
+      overflow:hidden;
+    }
+    details + details { margin-top:10px; }
+    summary { cursor:pointer;list-style:none;padding:15px 17px;font-weight:850;display:flex;align-items:center;justify-content:space-between;gap:12px; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:"+";width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--surface-2);color:var(--gold);transition:transform .18s ease; }
+    details[open] summary::after { transform:rotate(45deg); }
+    .details-content { padding:0 17px 17px;color:var(--muted); }
+
+    .quiz-toolbar { display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px; }
+    .score { display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-size:.82rem; }
+    .score strong { color:var(--gold); }
+    .quiz-list { display:grid;gap:13px; }
+    .quiz-item { border:1px solid var(--line);border-radius:17px;background:var(--surface-solid);padding:18px; }
+    .quiz-q { display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start; }
+    .quiz-num { width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);font-weight:950;color:var(--gold); }
+    .quiz-q p { margin:0;font-weight:750; }
+    .quiz-actions { display:flex;gap:8px;margin:14px 0 0 46px;flex-wrap:wrap; }
+    .quiz-btn { border:1px solid var(--line);background:var(--surface-2);padding:8px 13px;border-radius:10px;cursor:pointer;font-weight:850; }
+    .quiz-btn:hover { border-color:var(--gold); }
+    .quiz-btn.selected { background:rgba(232,189,88,.13);border-color:var(--gold); }
+    .feedback { margin:12px 0 0 46px;padding:12px;border-radius:12px;display:none;font-size:.88rem; }
+    .feedback.show { display:block; }
+    .feedback.ok { background:rgba(87,211,140,.10);border:1px solid rgba(87,211,140,.28);color:var(--green-2); }
+    .feedback.no { background:rgba(255,130,126,.09);border:1px solid rgba(255,130,126,.28);color:#ffc1bf; }
+    html[data-theme="light"] .feedback.no { color:#7c2424; }
+
+    .flash-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px; }
+    .flashcard { min-height:180px;perspective:900px;cursor:pointer; }
+    .flash-inner { position:relative;width:100%;height:100%;min-height:180px;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d; }
+    .flashcard.flipped .flash-inner { transform:rotateY(180deg); }
+    .flash-face { position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:18px;background:var(--surface-solid);padding:20px;display:flex;flex-direction:column;justify-content:space-between; }
+    .flash-back { transform:rotateY(180deg);background:linear-gradient(145deg,rgba(87,211,140,.12),rgba(232,189,88,.08)),var(--surface-solid); }
+    .flash-face small { color:var(--gold);font-weight:950;text-transform:uppercase;letter-spacing:.12em; }
+    .flash-face h3 { margin:10px 0 0;line-height:1.12; }
+    .flash-face p { margin:8px 0 0;color:var(--muted); }
+    .flash-hint { color:var(--muted);font-size:.74rem; }
+
+    .cheat-table { width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid var(--line);border-radius:16px; }
+    .cheat-table th,.cheat-table td { padding:13px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top; }
+    .cheat-table th { background:var(--surface-2);font-size:.75rem;text-transform:uppercase;letter-spacing:.11em;color:var(--gold-2); }
+    .cheat-table td { background:var(--surface-solid);font-size:.88rem; }
+    .cheat-table tr:last-child td { border-bottom:0; }
+
+    .footer-card { text-align:center;padding:40px; }
+    .footer-card strong { display:block;font-size:1.25rem; }
+    .footer-card p { color:var(--muted);margin:7px auto 0;max-width:720px; }
+    .signature { margin-top:18px;display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface-solid);font-weight:900; }
+    .signature span { color:var(--gold); }
+
+    .toast {
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:100;
+      max-width:min(420px,calc(100vw - 36px));
+      padding:13px 15px;
+      border-radius:13px;
+      border:1px solid var(--line);
+      background:var(--surface-solid);
+      box-shadow:var(--shadow);
+      transform:translateY(130%);
+      opacity:0;
+      transition:.28s ease;
+    }
+    .toast.show { transform:translateY(0);opacity:1; }
+
+    .mobile-menu { display:none; }
+    .hidden-search { display:none !important; }
+
+    @keyframes drift { to { transform:translate3d(3%,2%,0) rotate(3deg); } }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    @keyframes morph { to { border-radius:58% 42% 34% 66% / 42% 58% 42% 58%; transform:rotate(-4deg) scale(1.03); } }
+    @keyframes pulse { 70% { box-shadow:0 0 0 22px rgba(255,130,126,0); } 100% { box-shadow:0 0 0 0 rgba(255,130,126,0); } }
+
+    @media (max-width: 1100px) {
+      .shell { grid-template-columns:1fr; }
+      .sidebar { position:fixed;left:14px;right:14px;top:calc(var(--header-h) + 10px);height:auto;max-height:calc(100vh - var(--header-h) - 26px);z-index:45;transform:translateY(-130%);opacity:0;transition:.25s ease; }
+      .sidebar.open { transform:translateY(0);opacity:1; }
+      .mobile-menu { display:grid; }
+      .hero-grid { grid-template-columns:1fr; }
+      .hero-visual { min-height:420px; }
+      .hero::after { background:linear-gradient(180deg,color-mix(in srgb,var(--surface-solid) 92%,transparent) 0 58%,transparent); }
+      .top-progress { display:none; }
+    }
+
+    @media (max-width: 780px) {
+      :root { --header-h:64px; }
+      .topbar-inner { width:min(100% - 18px,1500px); }
+      .brand-copy small { max-width:170px; }
+      .shell { width:min(100% - 16px,1500px);padding-top:calc(var(--header-h) + 14px); }
+      .panel-body { padding:20px; }
+      .hero { min-height:auto; }
+      .hero-grid { gap:10px; }
+      .hero h1 { font-size:clamp(2.45rem,13vw,4.4rem); }
+      .hero-visual { min-height:390px; }
+      .grid-2,.grid-3,.grid-4,.simulator,.case-grid,.flash-grid { grid-template-columns:1fr; }
+      .compare { grid-template-columns:1fr; }
+      .compare-vs { margin:auto; }
+      .case-visual { border-right:0;border-bottom:1px solid var(--line); }
+      .case-header { flex-direction:column; }
+      .law-box { padding:24px 18px 20px; }
+      .flow-step { grid-template-columns:auto 1fr; }
+      .flow-arrow { display:none; }
+      .toolbar .icon-btn:nth-last-child(1) { display:none; }
+      .node { min-width:106px;font-size:.68rem; }
+      .node strong { font-size:.77rem; }
+      .cheat-table { display:block;overflow-x:auto; }
+    }
+
+    @media (max-width: 480px) {
+      .brand-copy strong { font-size:.76rem; }
+      .brand-copy small { display:none; }
+      .hero-actions .btn { width:100%; }
+      .hero-meta { display:grid;grid-template-columns:1fr 1fr; }
+      .pill { justify-content:center; }
+      .hero-visual { min-height:330px; }
+      .node.n1 { left:0;top:0; }.node.n2 { right:0;top:20%; }.node.n3 { left:0;bottom:0; }.node.n4 { right:0;bottom:13%; }
+      .quiz-actions,.feedback { margin-left:0; }
+      .quiz-q { grid-template-columns:1fr; }
+      .quiz-num { width:30px;height:30px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { animation-duration:.001ms !important;animation-iteration-count:1 !important;scroll-behavior:auto !important;transition-duration:.001ms !important; }
+    }
+
+    @media print {
+      :root { --text:#111;--muted:#444;--surface-solid:#fff;--surface:#fff;--surface-2:#f1f1f1;--line:#ccc;--gold:#7c5a00;--green:#1f6e41; }
+      body { background:#fff !important;color:#111; }
+      body::before,.topbar,.sidebar,.hero-visual,.hero-actions,.quiz-actions,.toast { display:none !important; }
+      .shell { display:block;width:100%;padding:0; }
+      main { padding:0; }
+      .panel,.card,.law-box,.callout,details,.quiz-item,.flash-face,.case-study { box-shadow:none !important;backdrop-filter:none !important;break-inside:avoid; }
+      .hero { min-height:auto; }
+      .hero::before,.hero::after { display:none; }
+      .hero-grid { display:block; }
+      .section { margin-bottom:14px; }
+      details[open] .details-content, details .details-content { display:block; }
+      details summary::after { display:none; }
+      .flashcard { min-height:auto; }
+      .flash-inner { transform:none !important;min-height:auto; }
+      .flash-face { position:static;backface-visibility:visible; }
+      .flash-back { transform:none;margin-top:6px; }
+      a { text-decoration:none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="icon-btn mobile-menu" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="brand" href="#inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.3 8.6-7 10-3.7-1.4-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-5"/></svg>
+        </span>
+        <span class="brand-copy">
+          <strong>Direito Penal Militar</strong>
+          <small>PMMA • Arts. 7º e 8º</small>
+        </span>
+      </a>
+      <div class="top-progress" aria-label="Progresso de leitura">
+        <div class="top-progress-row"><span>Progresso</span><strong id="progressText">0%</strong></div>
+        <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+      </div>
+      <div class="toolbar">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Alternar tema" title="Alternar tema (D)">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+        </button>
+        <button class="icon-btn" id="expandBtn" type="button" aria-label="Abrir todos os tópicos" title="Abrir tópicos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3"/></svg>
+        </button>
+        <button class="icon-btn" id="printBtn" type="button" aria-label="Imprimir material" title="Imprimir (P)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navegação do material">
+      <div class="sidebar-kicker">Mapa do estudo</div>
+      <h2>Arts. 7º e 8º</h2>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input class="search-input" id="searchInput" type="search" placeholder="Buscar no material…" aria-label="Buscar no material" />
+      </div>
+      <nav>
+        <ul class="nav-list" id="navList">
+          <li><a class="nav-link active" href="#inicio">Início</a></li>
+          <li><a class="nav-link" href="#visao-geral">Visão geral</a></li>
+          <li><a class="nav-link" href="#art7">Art. 7º — caput</a></li>
+          <li><a class="nav-link" href="#territorio">Território real</a></li>
+          <li><a class="nav-link" href="#paragrafo1">§ 1º — extensão</a></li>
+          <li><a class="nav-link" href="#paragrafo2">§ 2º — meio estrangeiro</a></li>
+          <li><a class="nav-link" href="#paragrafo3">§ 3º — navio</a></li>
+          <li><a class="nav-link" href="#caso-fab">Caso FAB</a></li>
+          <li><a class="nav-link" href="#art8">Art. 8º</a></li>
+          <li><a class="nav-link" href="#simuladores">Simuladores</a></li>
+          <li><a class="nav-link" href="#pegadinhas">Pegadinhas</a></li>
+          <li><a class="nav-link" href="#quiz">Questões Cebraspe</a></li>
+          <li><a class="nav-link" href="#flashcards">Flashcards</a></li>
+          <li><a class="nav-link" href="#revisao">Revisão final</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        Atalhos: <span class="kbd">/</span> buscar, <span class="kbd">D</span> tema, <span class="kbd">P</span> imprimir.
+      </div>
+    </aside>
+
+    <main id="conteudo">
+      <section class="section panel hero" id="inicio" data-title="Início">
+        <div class="panel-body hero-grid">
+          <div>
+            <div class="eyebrow">Material imersivo • PMMA</div>
+            <h1>Lei Penal Militar <span>no espaço</span></h1>
+            <p class="hero-lead">Territorialidade, extraterritorialidade, território nacional por extensão e pena cumprida no estrangeiro — com leitura orientada, subsunção, simuladores e treino no padrão Cebraspe.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#visao-geral">
+                Iniciar estudo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn-secondary" href="#quiz">
+                Ir para questões
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </a>
+            </div>
+            <div class="hero-meta">
+              <span class="pill"><b>2</b> artigos</span>
+              <span class="pill"><b>3</b> parágrafos</span>
+              <span class="pill"><b>12</b> itens C/E</span>
+              <span class="pill"><b>100%</b> responsivo</span>
+            </div>
+          </div>
+          <div class="hero-visual" aria-label="Mapa visual dos conceitos">
+            <div class="orbit">
+              <div class="core">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="M8.5 12h7M12 8.5v7"/></svg>
+              </div>
+              <div class="node n1"><strong>Territorialidade</strong>Crime no Brasil</div>
+              <div class="node n2"><strong>Extraterritorialidade</strong>Crime fora</div>
+              <div class="node n3"><strong>§ 1º</strong>Território por extensão</div>
+              <div class="node n4"><strong>Art. 8º</strong>Pena estrangeira</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel" id="visao-geral" data-title="Visão geral">
+        <div class="panel-body">
+          <div class="section-heading">
+            <span class="index">01 • Visão geral</span>
+            <h2>O mapa antes dos detalhes</h2>
+            <p>Estude em sequência: incidência da lei, classificação do espaço, regras para navios e aeronaves e, por fim, o efeito da pena cumprida no exterior.</p>
+          </div>
+          <div class="grid-4">
+            <article class="card">
+              <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
+              <h3>Art. 7º, caput</h3><p>Define o alcance territorial e extraterritorial da Lei Penal Militar.</p><div class="micro">Pergunta: a lei brasileira alcança?</div>
+            </article>
+            <article class="card">
+              <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18h18L17 8H7L3 18z"/><path d="M8 8V4h8v4M7 18l-2 3M17 18l2 3"/></svg></div>
+              <h3>Art. 7º, §§ 1º–3º</h3><p>Resolve situações com aeronaves, navios brasileiros, meios estrangeiros e o conceito de navio.</p><div class="micro">Pergunta: qual vínculo espacial?</div>
+            </article>
+            <article class="card">
+              <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M7 20V8l5-4 5 4v12M9 12h6M9 16h6"/></svg></div>
+              <h3>Subsunção</h3><p>Compara fato e norma para verificar se os requisitos legais estão presentes.</p><div class="micro">Pergunta: o caso encaixa?</div>
+            </article>
+            <article class="card">
+              <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3h8M9 3v4l-4 8a4 4 0 0 0 3.6 6h6.8a4 4 0 0 0 3.6-6l-4-8V3"/><path d="M7 15h10"/></svg></div>
+              <h3>Art. 8º</h3><p>Determina como a pena cumprida no exterior repercute na pena brasileira.</p><div class="micro">Pergunta: atenua ou computa?</div>
+            </article>
+          </div>
+          <div class="formula">ART. 7º = alcance espacial da lei &nbsp; • &nbsp; ART. 8º = efeito da pena já cumprida no estrangeiro</div>
+        </div>
+      </section>
+
+      <section class="section panel" id="art7" data-title="Art. 7º — caput">
+        <div class="panel-body">
+          <div class="section-heading">
+            <span class="index">02 • Art. 7º — caput</span>
+            <h2>Territorialidade e extraterritorialidade</h2>
+            <p>O dispositivo responde em quais espaços a Lei Penal Militar brasileira pode alcançar um crime militar.</p>
+          </div>
+          <div class="law-box">
+            <strong>Art. 7º</strong> Aplica-se a lei penal militar, <mark>sem prejuízo de convenções, tratados e regras de direito internacional</mark>, ao crime cometido, <mark>no todo ou em parte no território nacional, ou fora dêle</mark>, ainda que, neste caso, o agente esteja sendo processado ou tenha sido julgado pela justiça estrangeira.
+          </div>
+          <div class="compare" style="margin-top:18px">
+            <article class="compare-card">
+              <span class="tag">Dentro do Brasil</span>
+              <h3>Territorialidade</h3>
+              <p>A Lei Penal Militar brasileira incide sobre o crime cometido total ou parcialmente no território nacional.</p>
+            </article>
+            <div class="compare-vs">×</div>
+            <article class="compare-card gold">
+              <span class="tag">Fora do Brasil</span>
+              <h3>Extraterritorialidade</h3>
+              <p>O crime militar é praticado fora do país, mas a lei brasileira também pode alcançá-lo.</p>
+            </article>
+          </div>
+          <div class="grid-2" style="margin-top:16px">
+            <div class="callout success">
+              <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div>
+              <div><h3>Territorialidade temperada</h3><p>A aplicação da lei brasileira respeita convenções, tratados e regras de Direito Internacional.</p></div>
+            </div>
+            <div class="callout success">
+              <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"/></svg></div>
+              <div><h3>Extraterritorialidade incondicionada</h3><p>Processo ou julgamento estrangeiro não impede, por si só, a incidência da lei militar brasileira.</p></div>
+            </div>
+          </div>
+          <div class="callout alert" style="margin-top:12px">
+            <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.6 2.4 17.3A2 2 0 0 0 4.1 20h15.8a2 2 0 0 0 1.7-2.7L13.7 3.6a2 2 0 0 0-3.4 0z"/></svg></div>
+            <div><h3>Não confunda os artigos</h3><p>O art. 6º identifica o lugar em que o crime é considerado praticado. O art. 7º verifica se a Lei Penal Militar brasileira pode incidir sobre esse fato.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel" id="territorio" data-title="Território real">
+        <div class="panel-body">
+          <div class="section-heading">
+            <span class="index">03 • Território real</span>
+            <h2>O espaço submetido à soberania brasileira</h2>
+            <p>Território nacional não é apenas a superfície terrestre. Para o estudo penal, ele compreende diferentes dimensões soberanas.</p>
+          </div>
+          <div class="grid-4">
+            <article class="card"><h3>Terrestre</h3><p>Superfície, solo e subsolo.</p><div class="micro">Pegadinha: reduzir ao “chão”.</div></article>
+            <article class="card"><h3>Águas interiores</h3><p>Rios, lagos e espaços fluviais submetidos à soberania.</p><div class="micro">Integram o território.</div></article>
+            <article class="card"><h3>Marítimo</h3><p>Mar territorial brasileiro.</p><div class="micro">Não é qualquer ponto do oceano.</div></article>
+            <article class="card"><h3>Aéreo</h3><p>Espaço aéreo correspondente ao território soberano.</p><div class="micro">A coluna atmosférica também conta.</div></article>
+          </div>
+          <details open style="margin-top:16px">
+            <summary>Por que a territorialidade é “temperada”?</summary>
+            <div class="details-content">Porque a soberania penal brasileira convive com compromissos internacionais válidos. O próprio art. 7º ressalva convenções, tratados e regras de Direito Internacional. O Brasil aplica sua lei, mas respeita os limites que assumiu juridicamente.</div>
+          </details>
+          <details>
+            <summary>“Incondicionada” significa ignorar tratados?</summary>
+            <div class="details-content">Não. A incondicionalidade significa que o CPM não exige, como condição interna, a inexistência de processo ou julgamento no exterior. A ressalva internacional do caput continua válida.</div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section panel" id="paragrafo1" data-title="§ 1º — extensão">
+        <div class="panel-body">
+          <div class="section-heading">
+            <span class="index">04 • Art. 7º, § 1º</span>
+            <h2>Território nacional por extensão</h2>
+            <p>Determinados navios e aeronaves brasileiros são tratados juridicamente como extensão do território nacional, ainda que estejam no exterior ou sejam de propriedade privada.</p>
+          </div>
+          <div class="law-box">
+            <strong>§ 1º</strong> Para os efeitos da lei penal militar consideram-se como extensão do território nacional as aeronaves e os navios brasileiros, <mark>onde quer que se encontrem</mark>, sob comando militar <mark>ou</mark> militarmente utilizados <mark>ou</mark> ocupados por ordem legal de autoridade competente, <mark>ainda que de propriedade privada</mark>.
+          </div>
+          <div class="formula">BRASILEIRO + VÍNCULO MILITAR = TERRITÓRIO NACIONAL POR EXTENSÃO</div>
+          <div class="flow" style="margin-top:16px">
+            <div class="flow-step"><span class="flow-number">1</span><div><h3>O meio é brasileiro?</h3><p>Se não for, analise o § 2º.</p></div><span class="flow-arrow">→</span></div>
+            <div class="flow-step"><span class="flow-number">2</span><div><h3>Há vínculo militar?</h3><p>Comando militar OU utilização militar OU ocupação por ordem legal.</p></div><span class="flow-arrow">→</span></div>
+            <div class="flow-step"><span class="flow-number">3</span><div><h3>Onde está localizado?</h3><p>No Brasil, em área internacional ou no exterior: “onde quer que se encontrem”.</p></div><span class="flow-arrow">→</span></div>
+            <div class="flow-step"><span class="flow-number">4</span><div><h3>É propriedade privada?</h3><p>Isso não impede a equiparação, se os demais requisitos estiverem presentes.</p></div><span class="flow-arrow">✓</span></div>
+          </div>
+          <div class="grid-2" style="margin-top:16px">
+            <div class="callout success"><div class="callout-icon">✓</div><div><h3>Exemplo positivo</h3><p>Aeronave brasileira particular, legalmente empregada no transporte de tropas, pode ser extensão do território nacional mesmo no exterior.</p></div></div>
+            <div class="callout alert"><div class="callout-icon">!</div><div><h3>Exemplo negativo</h3><p>Militar como simples passageiro em voo civil não demonstra, por si só, comando, utilização ou ocupação militar.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel" id="paragrafo2" data-title="§ 2º — meio estrangeiro">
+        <div class="panel-body">
+          <div class="section-heading">
+            <span class="index">05 • Art. 7º, § 2º</span>
+            <h2>Aeronaves e navios estrangeiros</h2>
+            <p>O § 2º não utiliza requisitos alternativos. Ele exige duas condições cumulativas, ligadas pela conjunção “e”.</p>
+          </div>
+          <div class="law-box">
+            <strong>§ 2º</strong> É também aplicável a lei penal militar ao crime praticado a bordo de aeronaves ou navios estrangeiros, desde que em <mark>lugar sujeito à administração militar</mark>, <mark>e</mark> o crime atente contra as <mark>instituições militares</mark>.
+          </div>
+          <div class="compare" style="margin-top:18px">
+            <article class="compare-card"><span class="tag">Condição 1</span><h3>Lugar militar</h3><p>O meio estrangeiro deve estar em lugar sujeito à administração militar.</p></article>
+            <div class="compare-vs">+</div>
+            <article class="compare-card gold"><span class="tag">Condição 2</span><h3>Ataque institucional</h3><p>O crime deve atentar contra as instituições militares.</p></article>
+          </div>
+          <div class="callout alert" style="margin-top:16px"><div class="callout-icon">!</div><div><h3>Palavra decisiva: “e”</h3><p>Se faltar qualquer uma das condições, não se aplica a regra específica do § 2º.</p></div></div>
+          <div class="grid-3" style="margin-top:16px">
+            <article class="card"><h3>Exemplo positivo</h3><p>Aeronave estrangeira dentro de base aérea militar, com crime que atinge diretamente as instituições militares.</p></article>
+            <article class="card"><h3>Negativo 1</h3><p>Aeronave estrangeira em aeroporto civil, ainda que o fato envolva militar.</p></article>
+            <article class="card"><h3>Negativo 2</h3><p>Meio estrangeiro em lugar militar, mas fato puramente particular sem ataque institucional.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel" id="paragrafo3" data-title="§ 3º — navio">
+        <div class="panel-body">
+          <div class="section-heading">
+            <span class="index">06 • Art. 7º, § 3º</span>
+            <h2>Conceito autêntico de navio</h2>
+            <p>O próprio CPM fornece o significado jurídico da palavra “navio” para a aplicação de suas regras.</p>
+          </div>
+          <div class="law-box"><strong>§ 3º</strong> Para efeito da aplicação dêste Código, considera-se navio <mark>tôda embarcação sob comando militar</mark>.</div>
+          <div class="grid-2" style="margin-top:16px">
+            <article class="card"><h3>Não importa o nome náutico</h3><p>A embarcação não precisa receber formalmente a denominação “navio”.</p></article>
+            <article class="card"><h3>Importa o comando</h3><p>Se estiver sob comando militar, integra o conceito legal utilizado pelo CPM.</p></article>
+          </div>
+          <div class="formula">CONCEITO LEGAL = TODA EMBARCAÇÃO SOB COMANDO MILITAR</div>
+        </div>
+      </section>
+
+      <section class="section panel" id="caso-fab" data-title="Caso FAB">
+        <div class="panel-body">
+          <div class="section-heading">
+            <span class="index">07 • Caso integrado</span>
+            <h2>Cocaína em aeronave da FAB na Espanha</h2>
+            <p>Um único caso permite aplicar território por extensão, extraterritorialidade e pena cumprida no estrangeiro em sequência.</p>
+          </div>
+          <article class="case-study">
+            <header class="case-header">
+              <div><span class="eyebrow">Subsunção guiada</span><h3>Fato estrangeiro, vínculo militar brasileiro</h3><p>Militar brasileiro é encontrado com cocaína dentro de aeronave da FAB durante escala em território espanhol.</p></div>
+              <span class="case-badge">Art. 7º + Art. 8º</span>
+            </header>
+            <div class="case-grid">
+              <div class="case-visual">
+                <div class="plane-scene" aria-hidden="true">
+                  <svg viewBox="0 0 420 320" fill="none">
+                    <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dfe7e1"/><stop offset="1" stop-color="#7c9485"/></linearGradient></defs>
+                    <path d="M55 187c7-15 31-23 65-25l71-4 80-102c8-10 20-16 33-16h18l-42 113 70-3c19-1 36 6 47 18l8 9-8 9c-11 12-28 19-47 18l-70-3 42 113h-18c-13 0-25-6-33-16l-80-102-71-4c-34-2-58-10-65-25z" fill="url(#g1)" stroke="#e8bd58" stroke-width="3"/>
+                    <path d="M80 176h75M80 188h75" stroke="#183326" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="230" cy="178" r="16" fill="#123b25" stroke="#e8bd58" stroke-width="3"/><path d="M230 165v26M217 178h26" stroke="#e8bd58" stroke-width="3"/>
+                  </svg>
+                  <span class="plane-dot"></span>
+                </div>
+              </div>
+              <div class="case-steps">
+                <div class="case-step"><span class="n">1</span><div><h4>Aeronave brasileira</h4><p>O avião pertence à Força Aérea Brasileira.</p></div></div>
+                <div class="case-step"><span class="n">2</span><div><h4>Vínculo militar</h4><p>Está sob comando militar e é militarmente utilizado.</p></div></div>
+                <div class="case-step"><span class="n">3</span><div><h4>Território por extensão</h4><p>Mesmo na Espanha, o § 1º permite tratá-lo como extensão do território nacional.</p></div></div>
+                <div class="case-step"><span class="n">4</span><div><h4>Processo estrangeiro</h4><p>Não impede, por si só, a aplicação do CPM brasileiro.</p></div></div>
+                <div class="case-step"><span class="n">5</span><div><h4>Pena cumprida fora</h4><p>Deve repercutir na pena brasileira segundo o art. 8º.</p></div></div>
+              </div>
+            </div>
+          </article>
+          <div class="callout success" style="margin-top:14px"><div class="callout-icon">✓</div><div><h3>Conclusão de prova</h3><p>A localização física na Espanha não afasta o § 1º: a aeronave da FAB é brasileira e possui vínculo militar. O caso ainda demonstra que julgamento estrangeiro não é barreira automática e que a pena cumprida fora deve ser considerada.</p></div></div>
+        </div>
+      </section>
+
+      <section class="section panel" id="art8" data-title="Art. 8º">
+        <div class="panel-body">
+          <div class="section-heading">
+            <span class="index">08 • Art. 8º</span>
+            <h2>Pena cumprida no estrangeiro</h2>
+            <p>O dispositivo evita que a sanção efetivamente cumprida fora do país seja ignorada quando o Brasil também aplica pena pelo mesmo crime.</p>
+          </div>
+          <div class="law-box"><strong>Art. 8º</strong> A pena <mark>cumprida no estrangeiro</mark> atenua a pena imposta no Brasil <mark>pelo mesmo crime</mark>, quando <mark>diversas</mark>, ou nela é <mark>computada</mark>, quando <mark>idênticas</mark>.</div>
+          <div class="grid-3" style="margin-top:16px">
+            <article class="card"><h3>1. Pena cumprida</h3><p>Deve haver execução efetiva, total ou parcial, no exterior.</p></article>
+            <article class="card"><h3>2. Mesmo crime</h3><p>A sanção estrangeira e a brasileira devem se referir ao mesmo fato criminoso.</p></article>
+            <article class="card"><h3>3. Natureza da pena</h3><p>Compare a espécie da sanção, não apenas o número de anos.</p></article>
+          </div>
+          <div class="compare" style="margin-top:16px">
+            <article class="compare-card"><span class="tag">Penas idênticas</span><h3>Computação</h3><p>A pena cumprida no exterior é contada e abatida da pena brasileira.</p></article>
+            <div class="compare-vs">ou</div>
+            <article class="compare-card gold"><span class="tag">Penas diversas</span><h3>Atenuação</h3><p>A sanção estrangeira reduz ou ameniza a pena brasileira, sem abatimento aritmético direto.</p></article>
+          </div>
+          <div class="callout alert" style="margin-top:16px"><div class="callout-icon">!</div><div><h3>Quantidade não é natureza</h3><p>Seis anos de prisão no exterior e quatorze anos de prisão no Brasil têm quantidades diferentes, mas permanecem penas privativas de liberdade. A diferença numérica não as torna automaticamente “diversas”.</p></div></div>
+          <div class="formula">MESMO TIPO DE PENA = COMPUTA &nbsp; • &nbsp; TIPOS DIFERENTES = ATENUA</div>
+        </div>
+      </section>
+
+      <section class="section panel" id="simuladores" data-title="Simuladores">
+        <div class="panel-body">
+          <div class="section-heading">
+            <span class="index">09 • Prática interativa</span>
+            <h2>Simule a aplicação da norma</h2>
+            <p>Marque os fatos do caso e veja qual regra espacial ou efeito penal deve ser analisado.</p>
+          </div>
+          <div class="simulator">
+            <div class="sim-controls" id="extensionControls">
+              <label class="choice"><input type="checkbox" id="isBrazilian"><span><b>O navio ou a aeronave é brasileiro?</b><span>Primeiro requisito do § 1º.</span></span></label>
+              <label class="choice"><input type="checkbox" id="militaryCommand"><span><b>Está sob comando militar?</b><span>Uma das hipóteses alternativas.</span></span></label>
+              <label class="choice"><input type="checkbox" id="militaryUse"><span><b>É militarmente utilizado?</b><span>Outra hipótese alternativa.</span></span></label>
+              <label class="choice"><input type="checkbox" id="legalOccupation"><span><b>Foi ocupado por ordem legal?</b><span>Terceira hipótese alternativa.</span></span></label>
+              <label class="choice"><input type="checkbox" id="privateProperty"><span><b>É de propriedade privada?</b><span>Não impede o enquadramento.</span></span></label>
+            </div>
+            <div class="result-box" id="extensionResult" aria-live="polite">
+              <span class="result-label">Resultado do § 1º</span>
+              <h3>Marque os fatos do caso</h3>
+              <p>O resultado será atualizado automaticamente.</p>
+            </div>
+          </div>
+
+          <hr style="border:0;border-top:1px solid var(--line);margin:26px 0">
+
+          <div class="simulator">
+            <div class="sim-controls">
+              <label class="choice"><input type="checkbox" id="sameCrime"><span><b>É o mesmo crime?</b><span>Sem identidade do fato, o art. 8º não se aplica.</span></span></label>
+              <label class="choice"><input type="checkbox" id="servedAbroad"><span><b>A pena foi efetivamente cumprida no exterior?</b><span>Condenação apenas imposta não basta para a literalidade.</span></span></label>
+              <label class="choice"><input type="radio" name="penaltyNature" value="same"><span><b>Penas de mesma natureza</b><span>Ex.: prisão no exterior e prisão no Brasil.</span></span></label>
+              <label class="choice"><input type="radio" name="penaltyNature" value="different"><span><b>Penas de natureza diferente</b><span>Ex.: multa no exterior e reclusão no Brasil.</span></span></label>
+            </div>
+            <div class="result-box" id="penaltyResult" aria-live="polite">
+              <span class="result-label">Resultado do art. 8º</span>
+              <h3>Complete os requisitos</h3>
+              <p>O sistema indicará computação, atenuação ou ausência de incidência.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel" id="pegadinhas" data-title="Pegadinhas">
+        <div class="panel-body">
+          <div class="section-heading">
+            <span class="index">10 • Foco Cebraspe</span>
+            <h2>Palavras que derrubam itens</h2>
+            <p>A banca costuma inverter conjunções, retirar ressalvas, transformar alternativas em requisitos cumulativos e generalizar o alcance da lei.</p>
+          </div>
+          <div class="grid-2">
+            <details open><summary>“Integralmente no Brasil”</summary><div class="details-content">Errado. O caput fala em crime cometido “no todo ou em parte” no território nacional e também fora dele.</div></details>
+            <details open><summary>“Julgamento estrangeiro impede o CPM”</summary><div class="details-content">Errado. O art. 7º afirma expressamente que o processo ou julgamento estrangeiro não impede, por si só, a aplicação da lei brasileira.</div></details>
+            <details><summary>“§ 1º exige tudo ao mesmo tempo”</summary><div class="details-content">Errado. Comando, utilização e ocupação militar são hipóteses alternativas, separadas por “ou”.</div></details>
+            <details><summary>“Bem privado não é extensão”</summary><div class="details-content">Errado. A lei diz “ainda que de propriedade privada”.</div></details>
+            <details><summary>“§ 2º exige apenas lugar militar”</summary><div class="details-content">Errado. Também é necessário que o crime atente contra as instituições militares.</div></details>
+            <details><summary>“Duração diferente = natureza diferente”</summary><div class="details-content">Errado. Quantidade e natureza são categorias distintas. Compare o tipo de pena.</div></details>
+          </div>
+          <div class="formula">SEM PREJUÍZO • NO TODO OU EM PARTE • OU FORA DELE • AINDA QUE • ONDE QUER QUE • OU • E • MESMO CRIME • DIVERSAS • IDÊNTICAS</div>
+        </div>
+      </section>
+
+      <section class="section panel" id="quiz" data-title="Questões Cebraspe">
+        <div class="panel-body">
+          <div class="section-heading">
+            <span class="index">11 • Questões de fixação</span>
+            <h2>Treino Cebraspe — certo ou errado</h2>
+            <p>Responda e confira a justificativa. Seu progresso fica salvo neste navegador.</p>
+          </div>
+          <div class="quiz-toolbar">
+            <div class="score">Acertos: <strong id="scoreValue">0</strong> / 12</div>
+            <button class="btn btn-secondary" type="button" id="resetQuiz">Reiniciar questões</button>
+          </div>
+          <div class="quiz-list" id="quizList"></div>
+        </div>
+      </section>
+
+      <section class="section panel" id="flashcards" data-title="Flashcards">
+        <div class="panel-body">
+          <div class="section-heading">
+            <span class="index">12 • Memorização ativa</span>
+            <h2>Flashcards de revisão</h2>
+            <p>Clique em cada cartão para revelar a resposta.</p>
+          </div>
+          <div class="flash-grid">
+            <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>Territorialidade do CPM é absoluta?</h3><span class="flash-hint">Clique para virar</span></div><div class="flash-face flash-back"><small>Resposta</small><h3>Não. É temperada.</h3><p>Respeita convenções, tratados e regras de Direito Internacional.</p></div></div></article>
+            <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>O julgamento estrangeiro impede o CPM?</h3><span class="flash-hint">Clique para virar</span></div><div class="flash-face flash-back"><small>Resposta</small><h3>Não, por si só.</h3><p>O caput admite a incidência mesmo após processo ou julgamento estrangeiro.</p></div></div></article>
+            <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>Qual a fórmula do § 1º?</h3><span class="flash-hint">Clique para virar</span></div><div class="flash-face flash-back"><small>Resposta</small><h3>Brasileiro + vínculo militar.</h3><p>Comando OU utilização OU ocupação por ordem legal.</p></div></div></article>
+            <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>Qual a palavra decisiva no § 2º?</h3><span class="flash-hint">Clique para virar</span></div><div class="flash-face flash-back"><small>Resposta</small><h3>A conjunção “e”.</h3><p>Lugar militar E ataque às instituições militares.</p></div></div></article>
+            <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>O que é navio para o CPM?</h3><span class="flash-hint">Clique para virar</span></div><div class="flash-face flash-back"><small>Resposta</small><h3>Toda embarcação sob comando militar.</h3><p>É uma definição autêntica fornecida pelo próprio Código.</p></div></div></article>
+            <article class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Pergunta</small><h3>Art. 8º: computa ou atenua?</h3><span class="flash-hint">Clique para virar</span></div><div class="flash-face flash-back"><small>Resposta</small><h3>Idênticas computam; diversas atenuam.</h3><p>O critério didático é a natureza ou espécie da pena.</p></div></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel" id="revisao" data-title="Revisão final">
+        <div class="panel-body">
+          <div class="section-heading">
+            <span class="index">13 • Revisão final</span>
+            <h2>Mapa de dez segundos</h2>
+            <p>Use esta tabela antes da prova para recuperar toda a estrutura dos dispositivos.</p>
+          </div>
+          <table class="cheat-table">
+            <thead><tr><th>Norma</th><th>Palavra-chave</th><th>Regra</th><th>Pegadinha</th></tr></thead>
+            <tbody>
+              <tr><td>Art. 7º, caput</td><td>No todo ou em parte • ou fora dele</td><td>Alcance territorial e extraterritorial.</td><td>Exigir crime integralmente no Brasil.</td></tr>
+              <tr><td>Art. 7º, § 1º</td><td>Onde quer que • ou • ainda que privado</td><td>Meio brasileiro + vínculo militar alternativo.</td><td>Somar os três vínculos ou exigir propriedade pública.</td></tr>
+              <tr><td>Art. 7º, § 2º</td><td>Desde que • e</td><td>Meio estrangeiro: lugar militar + ataque institucional.</td><td>Tratar condições como alternativas.</td></tr>
+              <tr><td>Art. 7º, § 3º</td><td>Toda embarcação</td><td>Navio = embarcação sob comando militar.</td><td>Exigir nomenclatura náutica formal.</td></tr>
+              <tr><td>Art. 8º</td><td>Mesmo crime • diversas • idênticas</td><td>Diversas atenuam; idênticas computam.</td><td>Comparar só a quantidade de anos.</td></tr>
+            </tbody>
+          </table>
+          <div class="formula">DENTRO = TERRITORIALIDADE • FORA = EXTRATERRITORIALIDADE • BRASILEIRO + VÍNCULO = EXTENSÃO • IDÊNTICAS = COMPUTA • DIVERSAS = ATENUA</div>
+        </div>
+      </section>
+
+      <footer class="section panel footer-card">
+        <strong>Material elaborado exclusivamente para o concurso da PMMA</strong>
+        <p>Complemento didático de Direito Penal Militar, desenvolvido para leitura ativa, revisão e treinamento objetivo.</p>
+        <div class="signature">Prof. Thiago Oliveira <span>@proftholiveira</span></div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const $ = (s, r=document) => r.querySelector(s);
+    const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+    const root = document.documentElement;
+    const toast = $('#toast');
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(showToast.t);
+      showToast.t = setTimeout(() => toast.classList.remove('show'), 2300);
+    }
+
+    // Tema
+    const savedTheme = localStorage.getItem('pmma-theme');
+    if (savedTheme) root.dataset.theme = savedTheme;
+    $('#themeBtn').addEventListener('click', toggleTheme);
+    function toggleTheme() {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('pmma-theme', root.dataset.theme);
+      showToast(root.dataset.theme === 'dark' ? 'Tema escuro ativado' : 'Tema claro ativado');
+    }
+
+    // Menu móvel
+    const sidebar = $('#sidebar');
+    const menuBtn = $('#menuBtn');
+    menuBtn.addEventListener('click', () => {
+      const open = sidebar.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    $$('.nav-link').forEach(a => a.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Progresso e navegação ativa
+    const sections = $$('.section[id]');
+    const navLinks = $$('.nav-link');
+    function updateProgress() {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const pct = max > 0 ? Math.round((scrollY / max) * 100) : 0;
+      $('#progressBar').style.width = pct + '%';
+      $('#progressText').textContent = pct + '%';
+    }
+    addEventListener('scroll', updateProgress, {passive:true});
+    updateProgress();
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
+      });
+    }, {rootMargin:'-24% 0px -64% 0px', threshold:0});
+    sections.forEach(s => observer.observe(s));
+
+    // Busca local
+    const searchInput = $('#searchInput');
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      sections.forEach((section, index) => {
+        if (index === 0) return;
+        const match = !q || section.textContent.toLowerCase().includes(q);
+        section.classList.toggle('hidden-search', !match);
+      });
+      if (q) showToast('Filtro aplicado ao conteúdo');
+    });
+
+    // Detalhes
+    $('#expandBtn').addEventListener('click', () => {
+      const all = $$('details');
+      const shouldOpen = all.some(d => !d.open);
+      all.forEach(d => d.open = shouldOpen);
+      showToast(shouldOpen ? 'Todos os tópicos foram abertos' : 'Todos os tópicos foram recolhidos');
+    });
+
+    // Impressão
+    $('#printBtn').addEventListener('click', () => window.print());
+
+    // Simulador § 1º
+    const extInputs = $$('#extensionControls input');
+    const extResult = $('#extensionResult');
+    function evaluateExtension() {
+      const br = $('#isBrazilian').checked;
+      const link = $('#militaryCommand').checked || $('#militaryUse').checked || $('#legalOccupation').checked;
+      const privateProp = $('#privateProperty').checked;
+      if (!br) {
+        extResult.innerHTML = '<span class="result-label">Resultado do § 1º</span><h3>Não se aplica o § 1º</h3><p>O meio precisa ser brasileiro. Sendo estrangeiro, analise o § 2º.</p>';
+      } else if (!link) {
+        extResult.innerHTML = '<span class="result-label">Resultado do § 1º</span><h3>Falta vínculo militar</h3><p>A nacionalidade brasileira, isoladamente, não basta. Marque ao menos uma hipótese militar.</p>';
+      } else {
+        extResult.innerHTML = '<span class="result-label">Resultado do § 1º</span><h3>Território nacional por extensão</h3><p>Há meio brasileiro e pelo menos um vínculo militar. ' + (privateProp ? 'A propriedade privada não impede o enquadramento.' : 'A localização pode ser no Brasil ou no exterior.') + '</p>';
+      }
+    }
+    extInputs.forEach(i => i.addEventListener('change', evaluateExtension));
+
+    // Simulador art. 8º
+    const penaltyInputs = [$('#sameCrime'), $('#servedAbroad'), ...$$('input[name="penaltyNature"]')];
+    const penaltyResult = $('#penaltyResult');
+    function evaluatePenalty() {
+      const same = $('#sameCrime').checked;
+      const served = $('#servedAbroad').checked;
+      const nature = $('input[name="penaltyNature"]:checked')?.value;
+      if (!same) {
+        penaltyResult.innerHTML = '<span class="result-label">Resultado do art. 8º</span><h3>Art. 8º não aplicável</h3><p>A pena estrangeira deve se referir ao mesmo crime.</p>';
+      } else if (!served) {
+        penaltyResult.innerHTML = '<span class="result-label">Resultado do art. 8º</span><h3>Falta pena cumprida</h3><p>A literalidade exige execução efetiva, total ou parcial, no exterior.</p>';
+      } else if (!nature) {
+        penaltyResult.innerHTML = '<span class="result-label">Resultado do art. 8º</span><h3>Compare a natureza das penas</h3><p>Escolha se as sanções são da mesma natureza ou de naturezas diferentes.</p>';
+      } else if (nature === 'same') {
+        penaltyResult.innerHTML = '<span class="result-label">Resultado do art. 8º</span><h3>Computação</h3><p>A pena cumprida no exterior é contada e abatida da pena brasileira.</p>';
+      } else {
+        penaltyResult.innerHTML = '<span class="result-label">Resultado do art. 8º</span><h3>Atenuação</h3><p>As penas são de natureza diferente; a sanção estrangeira ameniza a brasileira.</p>';
+      }
+    }
+    penaltyInputs.forEach(i => i.addEventListener('change', evaluatePenalty));
+
+    // Quiz
+    const quizData = [
+      {q:'A Lei Penal Militar brasileira somente se aplica quando toda a atividade criminosa e o resultado ocorrem dentro do território nacional.', a:false, e:'O art. 7º alcança crime cometido no todo ou em parte no território nacional e também fora dele.'},
+      {q:'A ressalva a convenções, tratados e regras de Direito Internacional permite classificar a territorialidade do CPM como temperada.', a:true, e:'A própria literalidade do caput contém essa ressalva internacional.'},
+      {q:'Segundo o art. 7º, o julgamento do agente pela Justiça estrangeira impede novo processo no Brasil pelo mesmo crime militar.', a:false, e:'O caput admite a incidência da lei mesmo que o agente tenha sido processado ou julgado no exterior.'},
+      {q:'Aeronave brasileira de propriedade privada, militarmente utilizada, pode ser considerada extensão do território nacional mesmo quando se encontra no exterior.', a:true, e:'O § 1º usa “onde quer que se encontrem” e “ainda que de propriedade privada”.'},
+      {q:'Para a incidência do art. 7º, § 1º, é indispensável que o navio brasileiro esteja simultaneamente sob comando militar, militarmente utilizado e ocupado por ordem legal.', a:false, e:'As hipóteses são alternativas porque a lei utiliza a conjunção “ou”.'},
+      {q:'A aplicação do CPM a crime cometido em aeronave estrangeira exige que ela esteja em lugar sujeito à administração militar e que o fato atente contra as instituições militares.', a:true, e:'O § 2º exige cumulativamente as duas condições.'},
+      {q:'Para efeito do CPM, considera-se navio toda embarcação sob comando militar.', a:true, e:'É a definição autêntica do art. 7º, § 3º.'},
+      {q:'A extraterritorialidade no CPM é entendida como incondicionada, embora continue sujeita aos tratados e às regras internacionais aplicáveis.', a:true, e:'A incondicionalidade não elimina a ressalva internacional do caput.'},
+      {q:'O art. 8º permite utilizar pena cumprida no exterior por crime diferente para reduzir condenação militar brasileira.', a:false, e:'A lei exige expressamente que se trate do mesmo crime.'},
+      {q:'Quando as penas estrangeira e brasileira forem idênticas quanto à natureza, a pena cumprida no exterior será computada.', a:true, e:'Penas idênticas são computadas; penas diversas atenuam.'},
+      {q:'A diferença entre seis anos de prisão no exterior e quatorze anos de prisão no Brasil torna, por si só, as penas diversas quanto à natureza.', a:false, e:'Quantidade diferente não significa necessariamente natureza diferente.'},
+      {q:'No caso de militar encontrado com cocaína em aeronave da FAB na Espanha, a aeronave pode ser enquadrada como território nacional por extensão, e a pena estrangeira cumprida repercute na pena brasileira.', a:true, e:'O caso permite aplicar o § 1º, o caput do art. 7º e o art. 8º em sequência.'}
+    ];
+
+    const quizList = $('#quizList');
+    let quizState = JSON.parse(localStorage.getItem('pmma-quiz') || '{}');
+    function renderQuiz() {
+      quizList.innerHTML = quizData.map((item,i) => {
+        const answer = quizState[i];
+        const answered = answer !== undefined;
+        const correct = answered && answer === item.a;
+        return `<article class="quiz-item" data-index="${i}">
+          <div class="quiz-q"><span class="quiz-num">${String(i+1).padStart(2,'0')}</span><p>${item.q}</p></div>
+          <div class="quiz-actions">
+            <button class="quiz-btn ${answer===true?'selected':''}" type="button" data-value="true">CERTO</button>
+            <button class="quiz-btn ${answer===false?'selected':''}" type="button" data-value="false">ERRADO</button>
+          </div>
+          <div class="feedback ${answered?'show':''} ${correct?'ok':'no'}">${answered ? (correct ? '✓ Correto. ' : '✕ Revise. ') + item.e : ''}</div>
+        </article>`;
+      }).join('');
+      $$('.quiz-btn',quizList).forEach(btn => btn.addEventListener('click', e => {
+        const item = e.target.closest('.quiz-item');
+        const idx = Number(item.dataset.index);
+        quizState[idx] = e.target.dataset.value === 'true';
+        localStorage.setItem('pmma-quiz', JSON.stringify(quizState));
+        renderQuiz();
+      }));
+      updateScore();
+    }
+    function updateScore() {
+      const score = quizData.reduce((sum,item,i) => sum + (quizState[i] === item.a ? 1 : 0),0);
+      $('#scoreValue').textContent = score;
+      if (Object.keys(quizState).length === quizData.length && score === quizData.length) showToast('Excelente: 12 de 12!');
+    }
+    $('#resetQuiz').addEventListener('click', () => {
+      quizState = {};
+      localStorage.removeItem('pmma-quiz');
+      renderQuiz();
+      showToast('Questões reiniciadas');
+    });
+    renderQuiz();
+
+    // Flashcards
+    $$('.flashcard').forEach(card => {
+      const flip = () => card.classList.toggle('flipped');
+      card.addEventListener('click', flip);
+      card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }});
+    });
+
+    // Atalhos
+    addEventListener('keydown', e => {
+      if (e.target.matches('input, textarea, select')) return;
+      if (e.key === '/') { e.preventDefault(); searchInput.focus(); }
+      if (e.key.toLowerCase() === 'd') toggleTheme();
+      if (e.key.toLowerCase() === 'p') { e.preventDefault(); window.print(); }
+      if (e.key === 'Escape') { sidebar.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
+    });
+  </script>
+</body>
+</html>
